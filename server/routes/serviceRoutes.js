@@ -1,0 +1,24 @@
+const express = require('express');
+const router = express.Router();
+const {
+  getServices,
+  getAllServices,
+  getServiceById,
+  createService,
+  updateService,
+  deleteService,
+} = require('../controllers/serviceController');
+const { protect, admin } = require('../middleware/authMiddleware');
+
+router.route('/')
+  .get(getServices)
+  .post(protect, admin, createService);
+
+router.route('/admin').get(protect, admin, getAllServices);
+
+router.route('/:id')
+  .get(getServiceById)
+  .put(protect, admin, updateService)
+  .delete(protect, admin, deleteService);
+
+module.exports = router;
